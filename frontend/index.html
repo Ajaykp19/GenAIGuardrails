@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Safe Prompt Demo</title>
+</head>
+<body>
+  <h2>Safe Prompt Demo</h2>
+  <textarea id="prompt" rows="6" cols="60" placeholder="Type prompt here..."></textarea><br>
+  <button id="submit">Send</button>
+  <h3>Status</h3>
+  <pre id="status"></pre>
+  <h3>LLM Response</h3>
+  <pre id="response"></pre>
+
+<script>
+document.getElementById('submit').onclick = async () => {
+  const user_input = document.getElementById('prompt').value;
+  const res = await fetch('/run_prompt', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ user_input })
+  });
+  const data = await res.json();
+  document.getElementById('status').innerText = JSON.stringify({blocked: data.blocked, message: data.message}, null, 2);
+  document.getElementById('response').innerText = data.llm_response || '';
+};
+
+</script>
+</body>
+</html>

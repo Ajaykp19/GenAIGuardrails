@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+guardrails
+langchain
+openai
+httpx
+sqlalchemy
+alembic
+pytest
+pydantic
